@@ -10,9 +10,7 @@ const article: Article = {
   cover: "/images/art-warfare.jpg",
   pdf: "/articles/homebuilding-is-warfare.pdf",
   minutes: 11,
-  body: `## Homebuilding is Warfare, and Most Builders Don't Know
-
-> They’re in a Fight
+  body: `## Homebuilding is Warfare, and Most Builders Don't Know They're in a Fight
 
 I've always been fascinated by the relationship between warfare and business. The parallels aren't superficial - they run deep into how we think about strategy, competition, leadership and execution under uncertainty. In 2004, I wrote an article for Builder Magazine entitled "Lessons from The Art of War," applying Sun Tzu's principles to the homebuilding business. Recently, I came across my notes from that piece and decided the subject deserved a much deeper treatment. Sun Tzu was the starting point, but two other prominent figures in military strategy, Napoleon Bonaparte and Carl von Clausewitz, have also created powerful lessons for builders. What follows is that deeper discussion.
 
