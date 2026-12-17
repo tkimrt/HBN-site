@@ -1,6 +1,11 @@
 import { PageShell, SectionHeading, SubpageHero } from "../components";
 
-export const metadata = { title: "Land Planning" };
+export const metadata = {
+  title: "Land Planning",
+  description:
+    "Land plan optimization that compares density, lot diversity, open space and risk-adjusted return before you commit to a layout.",
+  alternates: { canonical: "/land-planning" },
+};
 
 const pillars = [
   ["Land plan optimization", "Compare layout scenarios across density, lot diversity, open space, and total risk-adjusted return."],

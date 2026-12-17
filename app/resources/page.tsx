@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { ArrowIcon, DownloadIcon, PageShell, SectionHeading, SubpageHero } from "../components";
 
-export const metadata = { title: "Free Builder Tools" };
+export const metadata = {
+  title: "Free Builder Tools",
+  description:
+    "Free handouts for home builders, including The New Improved Builder Money Making Machine and other profit-focused worksheets.",
+  alternates: { canonical: "/resources" },
+};
 
 const handouts = [
   ["01", "The New Improved Builder Money Making Machine", "Ten ways for builders to increase their profits.", "/downloads/money-making-machine.pdf"],

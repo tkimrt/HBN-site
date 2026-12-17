@@ -1,7 +1,12 @@
 import { PageShell } from "../components";
 import { ContactForm } from "./form";
 
-export const metadata = { title: "Contact" };
+export const metadata = {
+  title: "Contact",
+  description:
+    "Talk to Home Builders Network about consulting, land planning, home plans or design services. Call 800 823 4344 or send us a note.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return <PageShell>

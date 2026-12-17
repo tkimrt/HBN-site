@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
 /**
- * Password gate for /admin and /api/admin.
+ * Canonical-host redirect for the whole site, then the password gate for
+ * /admin and /api/admin.
  *
  * The cookie holds a SHA-256 of the password; the middleware recomputes the
  * digest of ADMIN_PASSWORD and compares. No sessions to store, nothing to
@@ -19,8 +20,29 @@ async function sha256Hex(value: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+const CANONICAL_HOST = "www.hbnnet.com";
+const APEX_HOST = "hbnnet.com";
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Both the apex and www resolve to this app, so without a redirect the whole
+  // site is reachable at two addresses and search engines split the ranking
+  // signals between them. Send the apex to www and keep one indexable origin.
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "";
+  if (host === APEX_HOST) {
+    const canonical = request.nextUrl.clone();
+    canonical.protocol = "https";
+    canonical.host = CANONICAL_HOST;
+    canonical.port = "";
+    return NextResponse.redirect(canonical, 301);
+  }
+
+  // The middleware now runs site-wide for that redirect, so everything past
+  // this point must stay scoped to the admin area.
+  if (!pathname.startsWith("/admin") && !pathname.startsWith("/api/admin")) {
+    return NextResponse.next();
+  }
 
   // The login page and its endpoint must stay reachable.
   if (pathname === "/admin/login" || pathname === "/api/admin/login") {
@@ -57,5 +79,7 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*"],
+  // Everything except Next's build output and static files, so the apex
+  // redirect covers real pages without running on every asset request.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|brand/|images/|downloads/|og.png).*)"],
 };

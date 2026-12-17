@@ -1,6 +1,11 @@
 import { PageShell, SectionHeading, SubpageHero } from "../components";
 
-export const metadata = { title: "Coaching & Consulting" };
+export const metadata = {
+  title: "Coaching & Consulting",
+  description:
+    "Operator-level consulting across all fifteen functions of a homebuilding company, from land acquisition and estimating to sales and warranty.",
+  alternates: { canonical: "/consulting" },
+};
 
 const functions = ["Vision & values", "Leadership & strategy", "Land acquisition", "Product development", "Estimating", "Purchasing", "Pricing", "Finance", "Accounting", "Marketing", "Sales", "Selections", "Human resources", "Construction", "Warranty & service"];
 const process = [["01", "Assess", "Financial performance, organization, market position, product, land pipeline, and your biggest constraint."], ["02", "Focus", "A specific strategy built around your market, your team, and the ambition you are ready to support."], ["03", "Execute", "Monthly check-ins, on-site visits, financial reviews, and real-time operator-level problem solving."], ["04", "Measure", "Closings, margins, cycle time, customer satisfaction, and retention. If it is not moving, we change it."]];

@@ -1,6 +1,11 @@
 import { PageShell, SectionHeading, SubpageHero } from "../components";
 
-export const metadata = { title: "Renderings" };
+export const metadata = {
+  title: "Renderings",
+  description:
+    "Exterior elevation renderings from $350, plus streetscapes, floor plan graphics and the marketing imagery buyers remember.",
+  alternates: { canonical: "/renderings" },
+};
 
 const priced = [
   ["Exterior elevation renderings", "from $350", "Traditional, Craftsman, Cottage, American Farmhouse and Country French. The image a buyer remembers after they leave."],

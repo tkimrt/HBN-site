@@ -16,7 +16,12 @@ function FormatIcon({ format }: { format: ProgramFormat }) {
   return <svg {...common}><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><path d="M15.5 5.6A3 3 0 0 1 17 11.3" /><path d="M17 19a5.6 5.6 0 0 0-1.6-3.8" /></svg>;
 }
 
-export const metadata = { title: "Speaking & 20 Clubs" };
+export const metadata = {
+  title: "Speaking & 20 Clubs",
+  description:
+    "Keynotes and workshops for builder audiences of 20 to 500, plus HBN's peer-review 20 Clubs for non-competing builders.",
+  alternates: { canonical: "/speaking" },
+};
 
 const corporate = [
   ["At the Intersection of Leadership and Change", "For audiences of 20 to 500. What changes, what does not, and how leaders hold their footing through both."],

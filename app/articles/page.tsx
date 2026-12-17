@@ -3,7 +3,12 @@ import { ArrowIcon, AuthorCredit, PageShell, SubpageHero } from "../components";
 import { excerpt } from "../markdown";
 import { formatArticleDate, listArticles } from "../../lib/articles";
 
-export const metadata = { title: "Articles & Insights" };
+export const metadata = {
+  title: "Articles & Insights",
+  description:
+    "Practical writing for home builders on margin, cycle time, land strategy, leadership and the habits that separate strong builders from the rest.",
+  alternates: { canonical: "/articles" },
+};
 
 export default async function ArticlesPage({
   searchParams,

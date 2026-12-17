@@ -1,6 +1,11 @@
 import { ArrowIcon, PageShell, SectionHeading, SubpageHero } from "../components";
 
-export const metadata = { title: "Home Plans" };
+export const metadata = {
+  title: "Home Plans",
+  description:
+    "Three home plan collections for builders: Values That Matter, HBN/Royal Oaks Design, and the HBN Plans concept catalog.",
+  alternates: { canonical: "/plans" },
+};
 
 const collections = [
   ["01", "Values That Matter\u2122", "Proven Plans. Built over 1,000 Times", "More than 70 flexible, economical plans designed around affordability, lifestyle, functionality and aesthetics, featuring three elevations each. Available through a membership program featuring county exclusivity. Built by 35+ builders nationwide.", "https://www.valuesthatmatter.net", "See Values That Matter"],

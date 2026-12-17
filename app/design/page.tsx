@@ -1,6 +1,11 @@
 import { InlineLink, PageShell, SectionHeading, SubpageHero } from "../components";
 
-export const metadata = { title: "Design Services" };
+export const metadata = {
+  title: "Design Services",
+  description:
+    "Over 400 concept plans available overnight, plus custom residential design and construction-ready drawings for production builders.",
+  alternates: { canonical: "/design" },
+};
 
 const services = [
   ["01", "Concept plan library", "Over 400 concept plans, available overnight", "A searchable database of concept plans delivered at ⅛\" scale with colored elevation renderings — built to help you develop a new product line or extend the one you have."],

@@ -12,7 +12,7 @@ test("home page renders the brand and pulls in real articles", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Home Builders Network<\/title>/i);
+  assert.match(html, /<title>Home Builders Network \|[^<]*<\/title>/i);
   assert.match(html, /builders more/);
   assert.match(html, /\/brand\/hbn-logo\.png/, "header should use the real logo");
   assert.match(html, /Get an Attitude/, "insights should come from the article store");
@@ -85,4 +85,68 @@ test("an article body starting with an h1 renders instead of looping", async () 
   } finally {
     await fetch(`${globalThis.__SITE__}/api/admin/articles?slug=h1-regression-test`, { method: "DELETE" });
   }
+});
+
+test("every public page carries its own canonical and description", async () => {
+  const paths = ["/", "/plans", "/consulting", "/design", "/land-planning",
+                 "/renderings", "/articles", "/speaking", "/resources", "/about", "/contact"];
+  const canonicals = new Map();
+  const descriptions = new Map();
+
+  for (const path of paths) {
+    const html = await (await render(path)).text();
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(canonical, `${path} should declare a canonical URL`);
+    assert.ok(description, `${path} should declare a description`);
+    assert.equal(canonical.replace(/\/$/, ""),
+      `${globalThis.__SITE__}${path === "/" ? "" : path}`.replace(/\/$/, ""),
+      `${path} canonical should point at itself`);
+    canonicals.set(path, canonical);
+    descriptions.set(path, description);
+  }
+
+  // Duplicate descriptions across pages were the original SEO complaint.
+  assert.equal(new Set(descriptions.values()).size, paths.length,
+    "each page needs a distinct meta description");
+  assert.equal(new Set(canonicals.values()).size, paths.length,
+    "each page needs a distinct canonical URL");
+});
+
+test("robots and sitemap are served and agree on the canonical host", async () => {
+  const robots = await (await render("/robots.txt")).text();
+  assert.match(robots, /Disallow: \/admin/, "admin should be excluded");
+  assert.match(robots, /Sitemap: https:\/\/www\.hbnnet\.com\/sitemap\.xml/);
+
+  const sitemap = await (await render("/sitemap.xml")).text();
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(urls.length >= 20, `expected the full site, got ${urls.length} URLs`);
+  assert.ok(urls.every((u) => u.startsWith("https://www.hbnnet.com")),
+    "sitemap must use the canonical host only");
+  assert.ok(!urls.some((u) => u.includes("/admin")), "admin must not be listed");
+  assert.ok(urls.some((u) => u.includes("/articles/homebuilding-is-warfare")),
+    "articles should be in the sitemap");
+});
+
+/** Every ld+json block on a page, parsed. Article pages carry two: the
+ *  site-wide Organization from the layout, then the page's own Article. */
+function schemas(html) {
+  return [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+    .map((m) => JSON.parse(m[1]));
+}
+
+test("structured data is present and parses", async () => {
+  const home = schemas(await (await render("/")).text());
+  const org = home.find((s) => s["@type"] === "Organization");
+  assert.ok(org, "home page should carry Organization schema");
+  assert.equal(org.name, "Home Builders Network");
+  assert.equal(org.url, "https://www.hbnnet.com");
+
+  const article = schemas(await (await render("/articles/homebuilding-is-warfare")).text());
+  assert.ok(article.find((s) => s["@type"] === "Organization"),
+    "the site-wide Organization schema should still be present");
+  const parsed = article.find((s) => s["@type"] === "Article");
+  assert.ok(parsed, "article should carry Article schema");
+  assert.match(parsed.headline, /Homebuilding is Warfare/);
+  assert.equal(parsed.publisher.name, "Home Builders Network");
 });

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowIcon, AuthorCredit, PageShell } from "../../components";
+import { SITE_ORIGIN } from "../../layout";
 import { Markdown, excerpt } from "../../markdown";
 import { formatArticleDate, getArticle, listArticles } from "../../../lib/articles";
 
@@ -13,6 +14,7 @@ export async function generateMetadata({ params }: Params) {
   return {
     title: article.title,
     description: article.kicker || excerpt(article.body),
+    alternates: { canonical: `/articles/${article.slug}` },
     openGraph: { title: article.title, description: article.kicker, images: [article.cover] },
   };
 }
@@ -27,7 +29,28 @@ export default async function ArticlePage({ params }: Params) {
     .sort((a, b) => Number(b.category === article.category) - Number(a.category === article.category))
     .slice(0, 3);
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.kicker || excerpt(article.body),
+    author: { "@type": "Person", name: article.author },
+    publisher: {
+      "@type": "Organization",
+      name: "Home Builders Network",
+      logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/brand/hbn-logo.png` },
+    },
+    ...(article.date ? { datePublished: article.date } : {}),
+    ...(article.cover ? { image: new URL(article.cover, SITE_ORIGIN).toString() } : {}),
+    articleSection: article.category,
+    mainEntityOfPage: `${SITE_ORIGIN}/articles/${article.slug}`,
+  };
+
   return <PageShell>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+    />
     <article className="article-page">
       <header className="article-head">
         <Link className="article-back" href="/articles">← All insights</Link>
