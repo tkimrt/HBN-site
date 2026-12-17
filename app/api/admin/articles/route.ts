@@ -1,9 +1,8 @@
 import { deleteArticle, saveArticle, slugify } from "../../../../lib/articles";
+import { revalidateArticle } from "../../../../lib/revalidate";
 import { CATEGORIES } from "../../../../content/articles/types";
 
-// TODO(auth): this route is intentionally ungated for now. Before this site goes
-// live, put an authentication check here and in app/admin — anyone who can reach
-// these endpoints can publish to the public article library.
+// Gated in middleware.ts, which requires the admin cookie for /api/admin/*.
 
 type Payload = Partial<Record<string, unknown>>;
 
@@ -48,6 +47,7 @@ export async function POST(request: Request) {
       body,
       published: payload.published !== false,
     });
+    revalidateArticle(article.slug);
     return Response.json({ article }, { status: 201 });
   } catch (error) {
     return Response.json({ error: describe(error) }, { status: 400 });
@@ -60,6 +60,7 @@ export async function DELETE(request: Request) {
 
   try {
     await deleteArticle(slug);
+    revalidateArticle(slug);
     return Response.json({ ok: true });
   } catch (error) {
     return Response.json({ error: describe(error) }, { status: 400 });

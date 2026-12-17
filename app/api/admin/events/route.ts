@@ -1,4 +1,5 @@
 import { deleteEvent, saveEvent } from "../../../../lib/events";
+import { revalidateEvent } from "../../../../lib/revalidate";
 
 // TODO(auth): ungated alongside the rest of /admin. Gate before launch.
 
@@ -41,6 +42,7 @@ export async function POST(request: Request) {
       cover: str(payload.cover),
       published: payload.published !== false,
     });
+    revalidateEvent();
     return Response.json({ event }, { status: 201 });
   } catch (error) {
     return Response.json({ error: describe(error) }, { status: 400 });
@@ -54,6 +56,7 @@ export async function DELETE(request: Request) {
   }
   try {
     await deleteEvent(id);
+    revalidateEvent();
     return Response.json({ ok: true });
   } catch (error) {
     return Response.json({ error: describe(error) }, { status: 400 });

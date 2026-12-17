@@ -6,7 +6,7 @@ import { listArticles } from "../lib/articles";
 /**
  * Served from cache and refreshed at most every ten minutes. The homepage
  * reads the latest articles and the next event, so it must not be frozen at
- * build time; /admin also purges it on save (see app/api/revalidate).
+ * build time; /admin also purges it on save (see lib/revalidate.ts).
  */
 export const revalidate = 600;
 import { formatEventMonth, getNextEvent, isUpcoming } from "../lib/events";

@@ -7,6 +7,29 @@ import { formatArticleDate, getArticle, listArticles } from "../../../lib/articl
 
 type Params = { params: Promise<{ slug: string }> };
 
+/**
+ * Article pages are the usual landing point from search, so they are cached
+ * rather than rendered per request. /admin purges the affected page on save;
+ * this interval is the backstop.
+ *
+ * generateStaticParams is what actually enables the caching: without a known
+ * set of params a dynamic segment renders per request and `revalidate` has
+ * nothing to attach to. Anything published after the build is not in this
+ * list, so it renders on demand and is cached from then on.
+ */
+export const revalidate = 600;
+
+export async function generateStaticParams() {
+  try {
+    const articles = await listArticles();
+    return articles.filter((a) => a.published).map((a) => ({ slug: a.slug }));
+  } catch {
+    // No database at build time: fall back to rendering every article on
+    // demand rather than failing the build.
+    return [];
+  }
+}
+
 export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
   const article = await getArticle(slug);
