@@ -2,6 +2,13 @@ import Link from "next/link";
 import { ArrowIcon, Footer, Header, InlineLink } from "./components";
 import { excerpt } from "./markdown";
 import { listArticles } from "../lib/articles";
+
+/**
+ * Served from cache and refreshed at most every ten minutes. The homepage
+ * reads the latest articles and the next event, so it must not be frozen at
+ * build time; /admin also purges it on save (see app/api/revalidate).
+ */
+export const revalidate = 600;
 import { formatEventMonth, getNextEvent, isUpcoming } from "../lib/events";
 
 const services = [

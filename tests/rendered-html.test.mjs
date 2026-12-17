@@ -99,9 +99,11 @@ test("every public page carries its own canonical and description", async () => 
     const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
     assert.ok(canonical, `${path} should declare a canonical URL`);
     assert.ok(description, `${path} should declare a description`);
+    // Canonicals are pinned to the production origin, not the serving host,
+    // so that the apex and the Azure hostname never claim to be the site.
     assert.equal(canonical.replace(/\/$/, ""),
-      `${globalThis.__SITE__}${path === "/" ? "" : path}`.replace(/\/$/, ""),
-      `${path} canonical should point at itself`);
+      `https://www.hbnnet.com${path === "/" ? "" : path}`.replace(/\/$/, ""),
+      `${path} canonical should point at its production URL`);
     canonicals.set(path, canonical);
     descriptions.set(path, description);
   }

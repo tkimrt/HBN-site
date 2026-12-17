@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { DM_Sans, Libre_Franklin } from "next/font/google";
-import { headers } from "next/headers";
 import "./globals.css";
 
 export const SITE_ORIGIN = "https://www.hbnnet.com";
@@ -8,14 +7,12 @@ export const SITE_ORIGIN = "https://www.hbnnet.com";
 const sans = DM_Sans({ variable: "--font-sans", subsets: ["latin"] });
 const display = Libre_Franklin({ variable: "--font-display", subsets: ["latin"] });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "hbnnet.com";
-  const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.includes("localhost") ? "http" : "https");
-  // Off localhost every absolute URL resolves against the one canonical origin,
-  // so the apex and the Azure hostname never advertise themselves as the site.
-  const isLocal = host.startsWith("localhost") || host.startsWith("127.0.0.1") || host.startsWith("[::1]");
-  const baseUrl = isLocal ? new URL(`${protocol}://${host}`) : new URL(SITE_ORIGIN);
+export function generateMetadata(): Metadata {
+  // Deliberately NOT derived from the request. Reading the request headers here
+  // opts every route in the app into per-request rendering, including pages
+  // that never touch the database. Canonical and OG URLs must point at the
+  // canonical origin in production anyway, so there is nothing to derive.
+  const baseUrl = new URL(SITE_ORIGIN);
 
   return {
     metadataBase: baseUrl,
