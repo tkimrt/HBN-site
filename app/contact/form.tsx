@@ -30,13 +30,13 @@ export function ContactForm() {
       });
       const result = (await response.json()) as { error?: string };
       if (!response.ok) {
-        setError(result.error ?? "Something went wrong. Please email admin@hbnnet.com.");
+        setError(result.error ?? "Something went wrong. Please call 800 823 4344.");
         setState("idle");
         return;
       }
       setState("sent");
     } catch {
-      setError("Could not reach the server. Please email admin@hbnnet.com.");
+      setError("Could not reach the server. Please call 800 823 4344.");
       setState("idle");
     }
   }
@@ -47,7 +47,7 @@ export function ContactForm() {
         <p className="eyebrow">Thank you</p>
         <h2>Message received.</h2>
         <p>
-          It has gone to Al and the team at admin@hbnnet.com. You will hear back within a
+          It has gone to Al and the team. You will hear back within a
           business day or two — usually sooner.
         </p>
         <p className="contact-sent-note">

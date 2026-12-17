@@ -17,7 +17,6 @@ export default function ContactPage() {
         <p>No pitch deck, no pressure. Just two builders talking.</p>
         <div className="contact-direct">
           <a href="tel:18008234344">800 823 4344</a>
-          <a href="mailto:admin@hbnnet.com">admin@hbnnet.com</a>
         </div>
       </div>
       <ContactForm />

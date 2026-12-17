@@ -55,7 +55,6 @@ const organizationSchema = {
   description:
     "Land planning, home plans, and operator-level consulting that make home builders more profitable.",
   telephone: "+1-800-823-4344",
-  email: "admin@hbnnet.com",
   areaServed: "US",
   knowsAbout: [
     "Homebuilding consulting",

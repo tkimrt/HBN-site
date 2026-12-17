@@ -93,7 +93,6 @@ export function Footer() {
         <div>
           <p className="footer-label">Get in touch</p>
           <a href="tel:18008234344">800 823 4344</a>
-          <a href="mailto:admin@hbnnet.com">admin@hbnnet.com</a>
           <p className="footer-address">6200 Georgetown Blvd, Suite F<br />Eldersburg, MD 21784</p>
         </div>
       </div>
