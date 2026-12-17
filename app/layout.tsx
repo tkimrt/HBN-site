@@ -24,6 +24,9 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [{ url: new URL("/og.png", baseUrl).toString(), width: 1200, height: 630, alt: "Home Builders Network — We make builders more profitable." }],
     },
     twitter: { card: "summary_large_image", title: "Home Builders Network", description: "We make builders more profitable.", images: [new URL("/og.png", baseUrl).toString()] },
+    // Domain ownership proof for the ChatGPT Business Hub profile. Safe to
+    // remove once OpenAI has verified the site.
+    other: { "business-profile-verification": "50SIjM_M3GnM7D5XGrkp4pkKM8N41qIJx0JBAFQSWT0" },
   };
 }
 
