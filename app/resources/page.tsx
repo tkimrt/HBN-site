@@ -4,7 +4,7 @@ import { ArrowIcon, DownloadIcon, PageShell, SectionHeading, SubpageHero } from 
 export const metadata = {
   title: "Free Builder Tools",
   description:
-    "Free handouts for home builders, including The New Improved Builder Money Making Machine and other profit-focused worksheets.",
+    "Free handouts for home builders, including The New Improved Builder Money Making Machine and other profit-focused tools.",
   alternates: { canonical: "/resources" },
 };
 

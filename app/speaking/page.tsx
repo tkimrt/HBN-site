@@ -25,7 +25,7 @@ function FormatIcon({ format }: { format: ProgramFormat }) {
 export const metadata = {
   title: "Speaking & 20 Clubs",
   description:
-    "Keynotes and workshops for builder audiences of 20 to 500, plus HBN's peer-review 20 Clubs for non-competing builders.",
+    "Keynotes for builder audiences of 20 to 500, plus HBN's peer-review 20 Clubs for non-competing builders.",
   alternates: { canonical: "/speaking" },
 };
 

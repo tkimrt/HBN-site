@@ -3,7 +3,7 @@ import { PageShell, SectionHeading, SubpageHero } from "../components";
 export const metadata = {
   title: "Renderings",
   description:
-    "Exterior elevation renderings from $350, plus streetscapes, floor plan graphics and the marketing imagery buyers remember.",
+    "Exterior elevation renderings from $350 and floor plan renderings from $250, plus perspective and site map renderings.",
   alternates: { canonical: "/renderings" },
 };
 

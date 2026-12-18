@@ -3,7 +3,7 @@ import { InlineLink, PageShell, SectionHeading, SubpageHero } from "../component
 export const metadata = {
   title: "Design Services",
   description:
-    "Over 400 concept plans available overnight, plus custom residential design and construction-ready drawings for production builders.",
+    "Over 400 concept plans available overnight, plus portfolio design, elevation variations and land planning for home builders.",
   alternates: { canonical: "/design" },
 };
 
