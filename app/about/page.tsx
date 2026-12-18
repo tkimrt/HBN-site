@@ -3,7 +3,7 @@ import { PageShell, SectionHeading, SubpageHero } from "../components";
 export const metadata = {
   title: "About",
   description:
-    "The consultants behind Home Builders Network — four decades advising home builders on strategy, operations and profitability.",
+    "The consultants behind Home Builders Network — over five decades advising home builders on strategy, operations and profitability.",
   alternates: { canonical: "/about" },
 };
 

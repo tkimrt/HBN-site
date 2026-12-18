@@ -152,3 +152,15 @@ test("structured data is present and parses", async () => {
   assert.match(parsed.headline, /Homebuilding is Warfare/);
   assert.equal(parsed.publisher.name, "Home Builders Network");
 });
+
+test("pages that read the database are never frozen at build time", async () => {
+  // CI builds without a database. A page that reads events or articles and is
+  // prerendered with no refresh is built empty and stays empty: that is how
+  // /speaking lost its upcoming event. Such pages must be per-request or on a
+  // short revalidate, never cached for a year.
+  for (const path of ["/", "/speaking", "/articles", "/articles/homebuilding-is-warfare", "/sitemap.xml"]) {
+    const cacheControl = (await render(path)).headers.get("cache-control") ?? "";
+    assert.doesNotMatch(cacheControl, /s-maxage=31536000/,
+      `${path} reads the database but is cached for a year (${cacheControl})`);
+  }
+});

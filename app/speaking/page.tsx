@@ -1,5 +1,11 @@
 import { ArrowIcon, PageShell, SectionHeading, SubpageHero } from "../components";
 import { formatEventDate, listUpcomingEvents } from "../../lib/events";
+
+/**
+ * Rendered per request: this page lists upcoming events from the database.
+ * The CI build has no database, so a prerendered copy would list none.
+ */
+export const dynamic = "force-dynamic";
 import { FORMAT_ORDER, PROGRAM_FORMATS, programs, type ProgramFormat } from "../../content/programs";
 
 /** One glyph per program length, used both in the key and beside each title. */

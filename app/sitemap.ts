@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 import { listArticles } from "../lib/articles";
 import { SITE_ORIGIN } from "./layout";
 
+// Built per request: it lists articles published through /admin, which a
+// build-time copy (no database in CI) would never include.
+export const dynamic = "force-dynamic";
+
 /** Public routes, in rough order of importance. /admin is deliberately absent. */
 const PAGES: [string, number][] = [
   ["", 1], ["/plans", 0.9], ["/consulting", 0.9], ["/design", 0.8],
