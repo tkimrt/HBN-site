@@ -33,7 +33,7 @@ export function generateMetadata(): Metadata {
     twitter: { card: "summary_large_image", title: "Home Builders Network", description: "We make builders more profitable.", images: [new URL("/og.png", baseUrl).toString()] },
     // Domain ownership proof for the ChatGPT Business Hub profile. Safe to
     // remove once OpenAI has verified the site.
-    other: { "business-profile-verification": "ZVmMpD9wB0FbW0I9kgh-VQVyeAQ97UvFuz3l7JRDZp8" },
+    other: { "business-profile-verification": "AD_Feb6Zw-gTDQ5wunK_0i9Io_bNajH0n05n2_xI3TU" },
   };
 }
 
